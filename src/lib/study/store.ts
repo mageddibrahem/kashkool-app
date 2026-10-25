@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { deleteBlob, loadStudy, putBlob, saveStudy } from "@/lib/study/idb";
 import { conversationToNote, messageToNote } from "@/lib/study/note-text";
+import { CURRENT_STUDY_SCHEMA_VERSION } from "@/lib/study/persistence-schema";
 import type {
   AppSection,
   AppSettings,
@@ -111,6 +112,7 @@ let hydrating = false;
 
 function snapshot(state: StudyState) {
   return {
+    schemaVersion: CURRENT_STUDY_SCHEMA_VERSION,
     conversations: state.conversations,
     notes: state.notes,
     cards: state.cards,

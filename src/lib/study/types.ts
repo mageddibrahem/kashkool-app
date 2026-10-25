@@ -249,6 +249,7 @@ export type StudyTask = {
 };
 
 export type PersistedStudy = {
+  schemaVersion: number;
   conversations: Conversation[];
   notes: Note[];
   cards: Flashcard[];
