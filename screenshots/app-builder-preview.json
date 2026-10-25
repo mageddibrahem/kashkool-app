@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "كشكول",
+      "hasCanvas": false,
+      "bodyTextLen": 132,
+      "bodyTextHash": "3d25976d4802fd62ac916b529baab4a4c1847e0a7403bc6056cc80fe34c173df",
+      "bodyTextPrefix": "كشكول الإثنين أقرب حصتين مفيش حصص جاية. الكورس لسه مفيش حصص. الب",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "كشكول",
+      "hasCanvas": false,
+      "bodyTextLen": 138,
+      "bodyTextHash": "b8b99b66960e522910bc939c968db3534b91d29eca17bd3283b20a375e151846",
+      "bodyTextPrefix": "كشكول الإثنين أقرب حصتين مفيش حصص جاية. الكورس لسه مفيش حصص. الب",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
