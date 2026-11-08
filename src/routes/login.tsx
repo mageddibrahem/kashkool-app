@@ -20,6 +20,8 @@ function LoginPage() {
   });
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [isSignUp, setIsSignUp] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [oauthPending, setOauthPending] = useState<string | null>(null);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
@@ -60,11 +62,18 @@ function LoginPage() {
 
     setSubmitting(true);
     try {
-      const { error } = await authClient.signIn.email({
-        email,
-        password,
-        callbackURL: DASHBOARD_PATH,
-      });
+      const { error } = isSignUp
+        ? await authClient.signUp.email({
+            name: name.trim() || email.split("@")[0] || "مستخدم كشكول",
+            email,
+            password,
+            callbackURL: DASHBOARD_PATH,
+          })
+        : await authClient.signIn.email({
+            email,
+            password,
+            callbackURL: DASHBOARD_PATH,
+          });
       if (error) throw new Error(error.message ?? "فشل تسجيل الدخول");
       window.location.href = DASHBOARD_PATH;
     } catch (err) {
@@ -106,11 +115,27 @@ function LoginPage() {
 
         <section className="rounded-3xl border border-border bg-bg-elevated p-5 shadow-[var(--shadow-soft)] sm:p-7">
           <div className="mb-6 space-y-2 text-center lg:text-right">
-            <p className="text-xs text-muted">تسجيل الدخول</p>
-            <h2 className="text-2xl font-semibold text-fg">ابدأ جلستك الآن</h2>
+            <p className="text-xs text-muted">{isSignUp ? "إنشاء حساب" : "تسجيل الدخول"}</p>
+            <h2 className="text-2xl font-semibold text-fg">
+              {isSignUp ? "اعمل حسابك في كشكول" : "ابدأ جلستك الآن"}
+            </h2>
           </div>
 
           <form onSubmit={handleEmailLogin} className="space-y-4" noValidate>
+            {isSignUp ? (
+              <label className="block space-y-2 text-sm">
+                <span className="text-muted">الاسم</span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  autoComplete="name"
+                  className="h-12 w-full rounded-xl border border-border bg-bg px-3 outline-none transition focus:border-border-strong"
+                  placeholder="اسمك"
+                  disabled={submitting || oauthPending !== null}
+                />
+              </label>
+            ) : null}
             <label className="block space-y-2 text-sm">
               <span className="text-muted">البريد الإلكتروني</span>
               <input
@@ -152,10 +177,22 @@ function LoginPage() {
                   جاري تسجيل الدخول...
                 </>
               ) : (
-                "تسجيل الدخول"
+                isSignUp ? "إنشاء الحساب" : "تسجيل الدخول"
               )}
             </button>
           </form>
+
+          <button
+            type="button"
+            className="mt-4 w-full text-center text-sm text-muted underline-offset-4 hover:text-fg hover:underline"
+            onClick={() => {
+              setIsSignUp((current) => !current);
+              setErrors({});
+              setFormError(null);
+            }}
+          >
+            {isSignUp ? "عندك حساب؟ سجّل الدخول" : "مستخدم جديد؟ اعمل حساب"}
+          </button>
 
           <div className="my-5 flex items-center gap-3 text-xs text-muted">
             <span className="h-px flex-1 bg-border" />

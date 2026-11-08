@@ -469,7 +469,9 @@ export function normalizePersistedStudy(value: unknown): PersistedStudy {
     fileChats: normalizeArray(source.fileChats, parseFileChat),
     drawings: normalizeArray(source.drawings, parseDrawing),
     pageMarks: normalizeArray(source.pageMarks, parsePageMark),
-    lastSection: source.lastSection ? pickEnum(source.lastSection, APP_SECTIONS, null as AppSection | null) : null,
+    lastSection: APP_SECTIONS.includes(source.lastSection as AppSection)
+      ? (source.lastSection as AppSection)
+      : null,
     settings: parseSettings(source.settings),
     activeId: normalizedActiveId,
   };
